@@ -1,0 +1,178 @@
+{
+  "meta": {
+    "nazev": "Zákon občanský zákoník",
+    "typZneni": "AKTUALNI",
+    "datumUcinnostiZneniOd": "2026-01-01",
+    "datumUcinnostiZneniDo": "2026-12-31",
+    "zkracenaCitace": "Zákon č. 89/2012 Sb.",
+    "uplnaCitace": "Zákon č. 89/2012 Sb., občanský zákoník",
+    "eli": "/eli/cz/sb/2012/89/2026-01-01",
+    "staleUrl": "/sb/2012/89/2026-01-01",
+    "kodDokumentuSbirky": "89/2012 Sb.",
+    "novely": [
+      {
+        "staleUrl": "/sb/2025/176",
+        "kodDokumentuSbirky": "176/2025 Sb."
+      },
+      {
+        "staleUrl": "/sb/2025/268",
+        "kodDokumentuSbirky": "268/2025 Sb."
+      },
+      {
+        "staleUrl": "/sb/2025/270",
+        "kodDokumentuSbirky": "270/2025 Sb."
+      },
+      {
+        "staleUrl": "/sb/2025/290",
+        "kodDokumentuSbirky": "290/2025 Sb."
+      },
+      {
+        "staleUrl": "/sb/2025/333",
+        "kodDokumentuSbirky": "333/2025 Sb."
+      }
+    ]
+  },
+  "page0": {
+    "pocetStranek": 1,
+    "seznam": [
+      {
+        "kodTypuFragmentu": "Cast",
+        "staleUrl": "/sb/2012/89/2026-01-01#cast_1",
+        "hloubka": 2,
+        "xhtml": "<var>ČÁST PRVNÍ</var>"
+      },
+      {
+        "kodTypuFragmentu": "Nadpis_pod",
+        "staleUrl": "/sb/2012/89/2026-01-01#cast_1",
+        "hloubka": 3,
+        "xhtml": "OBECNÁ ČÁST"
+      },
+      {
+        "kodTypuFragmentu": "Hlava",
+        "staleUrl": "/sb/2012/89/2026-01-01#cast_1-hlava_1",
+        "hloubka": 3,
+        "xhtml": "<var>HLAVA I</var>"
+      },
+      {
+        "kodTypuFragmentu": "Nadpis_pod",
+        "staleUrl": "/sb/2012/89/2026-01-01#cast_1-hlava_1",
+        "hloubka": 4,
+        "xhtml": "PŘEDMĚT ÚPRAVY A JEJÍ ZÁKLADNÍ ZÁSADY"
+      },
+      {
+        "kodTypuFragmentu": "Dil",
+        "staleUrl": "/sb/2012/89/2026-01-01#cast_1-hlava_1-dil_1",
+        "hloubka": 4,
+        "xhtml": "<var>Díl 1</var>"
+      },
+      {
+        "kodTypuFragmentu": "Nadpis_pod",
+        "staleUrl": "/sb/2012/89/2026-01-01#cast_1-hlava_1-dil_1",
+        "hloubka": 5,
+        "xhtml": "Soukromé právo"
+      },
+      {
+        "kodTypuFragmentu": "Paragraf",
+        "staleUrl": "/sb/2012/89/2026-01-01#par_1",
+        "hloubka": 5,
+        "xhtml": "<var>§ 1</var>"
+      },
+      {
+        "kodTypuFragmentu": "Odstavec_Dc",
+        "staleUrl": "/sb/2012/89/2026-01-01#par_1-odst_1",
+        "hloubka": 6,
+        "xhtml": "<var>(1)</var> Ustanovení právního řádu upravující vzájemná práva a povinnosti osob vytvářejí ve svém souhrnu soukromé právo. Uplatňování soukromého práva je nezávislé na uplatňování práva veřejného."
+      },
+      {
+        "kodTypuFragmentu": "Odstavec_Dc",
+        "staleUrl": "/sb/2012/89/2026-01-01#par_1-odst_2",
+        "hloubka": 6,
+        "xhtml": "<var>(2)</var> Nezakazuje-li to zákon výslovně, mohou si osoby ujednat práva a povinnosti odchylně od zákona; zakázána jsou ujednání porušující dobré mravy, veřejný pořádek nebo právo týkající se postavení osob, včetně práva na ochranu osobnosti."
+      },
+      {
+        "kodTypuFragmentu": "Paragraf",
+        "staleUrl": "/sb/2012/89/2026-01-01#par_2",
+        "hloubka": 5,
+        "xhtml": "<var>§ 2</var>"
+      },
+      {
+        "kodTypuFragmentu": "Odstavec_Dc",
+        "staleUrl": "/sb/2012/89/2026-01-01#par_2-odst_1",
+        "hloubka": 6,
+        "xhtml": "<var>(1)</var> Každé ustanovení soukromého práva lze vykládat jenom ve shodě s <a data-odkaz-id=\"38153409\" href=\"#\" class=\"ext_odkaz\">Listinou základních práv a svobod</a> a ústavním pořádkem vůbec, se zásadami, na nichž spočívá tento zákon, jakož i s trvalým zřetelem k hodnotám, které se tím chrání. Rozejde-li se výklad jednotlivého ustanovení pouze podle jeho slov s tímto příkazem, musí mu ustoupit."
+      },
+      {
+        "kodTypuFragmentu": "Odstavec_Dc",
+        "staleUrl": "/sb/2012/89/2026-01-01#par_2-odst_2",
+        "hloubka": 6,
+        "xhtml": "<var>(2)</var> Zákonnému ustanovení nelze přikládat jiný význam, než jaký plyne z vlastního smyslu slov v jejich vzájemné souvislosti a z jasného úmyslu zákonodárce; nikdo se však nesmí dovolávat slov právního předpisu proti jeho smyslu."
+      },
+      {
+        "kodTypuFragmentu": "Odstavec_Dc",
+        "staleUrl": "/sb/2012/89/2026-01-01#par_2-odst_3",
+        "hloubka": 6,
+        "xhtml": "<var>(3)</var> Výklad a použití právního předpisu nesmí být v rozporu s dobrými mravy a nesmí vést ke krutosti nebo bezohlednosti urážející obyčejné lidské cítění."
+      },
+      {
+        "kodTypuFragmentu": "Paragraf",
+        "staleUrl": "/sb/2012/89/2026-01-01#par_3",
+        "hloubka": 5,
+        "xhtml": "<var>§ 3</var>"
+      },
+      {
+        "kodTypuFragmentu": "Odstavec_Dc",
+        "staleUrl": "/sb/2012/89/2026-01-01#par_3-odst_1",
+        "hloubka": 6,
+        "xhtml": "<var>(1)</var> Soukromé právo chrání důstojnost a svobodu člověka i jeho přirozené právo brát se o vlastní štěstí a štěstí jeho rodiny nebo lidí jemu blízkých takovým způsobem, jenž nepůsobí bezdůvodně újmu druhým."
+      },
+      {
+        "kodTypuFragmentu": "Odstavec_Dc",
+        "staleUrl": "/sb/2012/89/2026-01-01#par_3-odst_2",
+        "hloubka": 6,
+        "xhtml": "<var>(2)</var> Soukromé právo spočívá zejména na zásadách, že"
+      },
+      {
+        "kodTypuFragmentu": "Pismeno_Lb",
+        "staleUrl": "/sb/2012/89/2026-01-01#par_3-odst_2-pism_a",
+        "hloubka": 7,
+        "xhtml": "<var>a)</var> každý má právo na ochranu svého života a zdraví, jakož i svobody, cti, důstojnosti a soukromí,"
+      },
+      {
+        "kodTypuFragmentu": "Pismeno_Lb",
+        "staleUrl": "/sb/2012/89/2026-01-01#par_3-odst_2-pism_b",
+        "hloubka": 7,
+        "xhtml": "<var>b)</var> rodina, rodičovství a <czechvoc-termin koncept-id=\"279753\">manželství</czechvoc-termin> požívají zvláštní zákonné ochrany,"
+      },
+      {
+        "kodTypuFragmentu": "Pismeno_Lb",
+        "staleUrl": "/sb/2012/89/2026-01-01#par_3-odst_2-pism_c",
+        "hloubka": 7,
+        "xhtml": "<var>c)</var> nikdo nesmí pro nedostatek věku, rozumu nebo pro závislost svého postavení utrpět nedůvodnou újmu; nikdo však také nesmí bezdůvodně těžit z vlastní neschopnosti k újmě druhých,"
+      },
+      {
+        "kodTypuFragmentu": "Pismeno_Lb",
+        "staleUrl": "/sb/2012/89/2026-01-01#par_3-odst_2-pism_d",
+        "hloubka": 7,
+        "xhtml": "<var>d)</var> daný slib zavazuje a smlouvy mají být splněny,"
+      },
+      {
+        "kodTypuFragmentu": "Pismeno_Lb",
+        "staleUrl": "/sb/2012/89/2026-01-01#par_3-odst_2-pism_e",
+        "hloubka": 7,
+        "xhtml": "<var>e)</var> vlastnické právo je chráněno zákonem a jen zákon může stanovit, jak vlastnické právo vzniká a zaniká, a"
+      },
+      {
+        "kodTypuFragmentu": "Pismeno_Lb",
+        "staleUrl": "/sb/2012/89/2026-01-01#par_3-odst_2-pism_f",
+        "hloubka": 7,
+        "xhtml": "<var>f)</var> nikomu nelze odepřít, co mu po právu náleží."
+      },
+      {
+        "kodTypuFragmentu": "Odstavec_Dc",
+        "staleUrl": "/sb/2012/89/2026-01-01#par_3-odst_3",
+        "hloubka": 6,
+        "xhtml": "<var>(3)</var> Soukromé právo vyvěrá také z dalších obecně uznaných zásad spravedlnosti a práva."
+      }
+    ]
+  }
+}

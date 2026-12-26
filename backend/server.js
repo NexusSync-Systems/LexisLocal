@@ -220,6 +220,7 @@ app.use('/api/audit', require('./routes/audit'));
 app.use('/api/activity', require('./routes/activity'));
 app.use('/api/conflicts', require('./routes/conflicts'));
 app.use('/api/judikatura', require('./routes/judikatura'));
+app.use('/api/esbirka', require('./routes/esbirka'));         // oficiální e-Sbírka: znění § k datu (veřejný text)
 app.use('/api/managerial', require('./routes/managerial'));
 app.use('/api/alerts', require('./routes/alerts'));
 app.use('/api/rag', require('./routes/rag'));
