@@ -68,9 +68,18 @@ Build/test: `npm run dev` (nodemon), `npm test` (jest), `npm run electron:dev`, 
   kosinové skóre používá i `conflicts.js` (detekce střetu zájmů / AML) ve fail-closed
   režimu — změna škály skóre by tiše posunula, co se počítá jako „konflikt". Ladit prahy
   má smysl jen s měřením na reálných spisech (ground-truth), ne naslepo.
-  ➡️ Zbývá (potřebuje reálná data/měření): re-index po změně chunkingu, případné
-  doladění top-k a prahu, volba embedding modelu, prefixy nomic (`search_query:` /
-  `search_document:` — vyžadují re-index a jsou model-specifické).
+  ➡️ **Opt-in embedding prefixy + diagnostika HOTOVO:** `rag.js` umí model-specifické
+  prefixy (`formatEmbeddingInput` / `getEmbedPrefixInfo`), default VYPNUTO (nulový dopad
+  na stávající indexy a `conflicts.js`): `RAG_EMBED_PREFIXES=1` zapne `search_query: ` /
+  `search_document: ` jen pro `nomic-embed-text(:*)`, vlastní `RAG_EMBED_QUERY_PREFIX` /
+  `RAG_EMBED_DOC_PREFIX` fungují pro jakýkoli model (klíč `embed_cache` zahrnuje prefix).
+  `GET /api/rag/status` opraven (vrací skutečný `EMBEDDING_MODEL` místo natvrdo
+  `nomic-embed-text` + přehled `config` chunkingu/prefixů/hybrid/RRF). `.env.example`
+  sladěn (`RAG_HYBRID_ALPHA` default 0.8 pro `bge-m3`, poznámka k fixnímu prahu 0.70 v
+  `conflicts.js`). Kryto `ragEmbedPrefixes.test.js`.
+  ➡️ Zbývá (potřebuje reálná data/měření): re-index po změně chunkingu/prefixů
+  (`POST /api/rag/reindex-all`), případné doladění top-k a prahu na ground-truth datech
+  (`rag_eval_sweep.js`, `rag_score_probe.js`), volba embedding modelu dle nasazení.
 
 
 > 🏗️ **Připraveno pro firemní (multiuživatelský) režim — 4 švy (viz `ARCHITECTURE.md`):**

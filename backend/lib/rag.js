@@ -30,7 +30,8 @@ const EMBEDDING_MODEL = process.env.EMBEDDING_MODEL || 'nomic-embed-text';
 // #5: hybridní retrieval (sémantika + lexikální shoda). OPT-IN (RAG_HYBRID=1),
 // default VYPNUTO → chování beze změny. České §, čísla zákonů a sp. zn. jsou přesné
 // tokeny, které lexikální shoda trefí a embeddingy rozmažou; blend obojí. Váhu řídí
-// RAG_HYBRID_ALPHA (podíl sémantiky, default 0.2 dle evalu). Po zapnutí dolaď RAG_MIN_SCORE.
+// RAG_HYBRID_ALPHA (podíl sémantiky, default 0.8 dle evalu na bge-m3; pro nomic-embed-text
+// bylo dříve 0.2). Po zapnutí dolaď RAG_MIN_SCORE.
 function _hybridEnabled() {
     const v = String(process.env.RAG_HYBRID == null ? '' : process.env.RAG_HYBRID).trim().toLowerCase();
     return v === '1' || v === 'true' || v === 'yes' || v === 'on';
@@ -810,22 +811,82 @@ function saveIndex(index) {
     } catch (e) { /* best-effort */ }
 }
 
+// --- Model-specifické prefixy pro embeddingy (OPT-IN) ----------------------------
+// Modely typu nomic-embed-text rozlišují dotaz a dokument prefixem (`search_query: ` /
+// `search_document: `), což zlepšuje kvalitu retrievalu — ALE vyžaduje RE-INDEX všech
+// existujících vektorů a je model-specifické (pro bge-m3 se prefixy NEpřidávají).
+// Výchozí stav je VYPNUTO (100 % zpětná kompatibilita, bez tiché změny skóre v conflicts.js).
+// Zapnutí:
+//   • RAG_EMBED_PREFIXES=1 (nebo auto) → automaticky pro nomic-embed-text(:*)
+//   • RAG_EMBED_QUERY_PREFIX / RAG_EMBED_DOC_PREFIX → explicitní prefix pro jakýkoli model
+function _getEmbeddingModel() {
+    return process.env.EMBEDDING_MODEL || EMBEDDING_MODEL;
+}
+function _embedPrefixesEnabled() {
+    const v = String(process.env.RAG_EMBED_PREFIXES == null ? '' : process.env.RAG_EMBED_PREFIXES).trim().toLowerCase();
+    return v === '1' || v === 'true' || v === 'yes' || v === 'on' || v === 'auto';
+}
+function getEmbedPrefixInfo(modelOverride) {
+    const model = modelOverride || _getEmbeddingModel();
+    const envQuery = process.env.RAG_EMBED_QUERY_PREFIX;
+    const envDoc = process.env.RAG_EMBED_DOC_PREFIX;
+    const hasCustomQuery = typeof envQuery === 'string' && envQuery.length > 0;
+    const hasCustomDoc = typeof envDoc === 'string' && envDoc.length > 0;
+
+    let queryPrefix = '';
+    let documentPrefix = '';
+    let source = 'none';
+
+    if (_embedPrefixesEnabled() && /^nomic-embed-text(:|$)/i.test(String(model).trim())) {
+        queryPrefix = 'search_query: ';
+        documentPrefix = 'search_document: ';
+        source = 'nomic-auto';
+    }
+    if (hasCustomQuery || hasCustomDoc) {
+        if (hasCustomQuery) queryPrefix = envQuery;
+        if (hasCustomDoc) documentPrefix = envDoc;
+        source = 'custom';
+    }
+
+    return {
+        model,
+        enabled: !!(queryPrefix || documentPrefix),
+        source,
+        queryPrefix,
+        documentPrefix
+    };
+}
+function formatEmbeddingInput(text, role = 'document', opts = {}) {
+    const raw = text == null ? '' : String(text);
+    const info = getEmbedPrefixInfo(opts && opts.model);
+    const prefix = role === 'query' ? info.queryPrefix : info.documentPrefix;
+    if (!prefix) return raw;
+    if (raw.startsWith(prefix)) return raw;
+    return prefix + raw;
+}
+
 /**
  * Fetch embeddings from local Ollama service.
+ * @param {string} text - text k embedování
+ * @param {'document'|'query'} [role='document'] - role textu pro volitelné model-specifické prefixy
  */
-async function getEmbedding(text) {
+async function getEmbedding(text, role = 'document') {
+    const model = _getEmbeddingModel();
+    const prompt = formatEmbeddingInput(text, role, { model });
+
     // Volitelná cache vektorů (jen když je nastavené EMBED_CACHE_FILE — testovací server).
+    // Klíč používá finální `prompt` vč. případného prefixu → nikdy nesmíchá prefixované a neprefixované vektory.
     const embedCache = require('./embed_cache');
-    const cached = embedCache.get(EMBEDDING_MODEL, text);
+    const cached = embedCache.get(model, prompt);
     if (cached) return cached;
 
     const response = await ollama.embeddings({
-        model: EMBEDDING_MODEL,
-        prompt: text
+        model,
+        prompt
     });
 
     if (response && response.embedding) {
-        embedCache.set(EMBEDDING_MODEL, text, response.embedding);
+        embedCache.set(model, prompt, response.embedding);
         return response.embedding;
     }
 
@@ -1309,7 +1370,7 @@ async function searchSimilar(query, limit = 5, filters = null, opts = {}) {
     let queryVector = null;
     let embeddingFailed = false;
     try {
-        queryVector = await getEmbedding(query);
+        queryVector = await getEmbedding(query, 'query');
         _mark('embedding');
     } catch (e) {
         if (!allowLexicalFallback) {
@@ -1517,6 +1578,13 @@ function _applyRrf(results, K = 60) {
 }
 
 module.exports = {
+    EMBEDDING_MODEL,
+    CHUNK_MAX,
+    CHUNK_OVERLAP,
+    getEmbedPrefixInfo,
+    formatEmbeddingInput,
+    hybridEnabled: _hybridEnabled,
+    rrfEnabled: _rrfEnabled,
     loadPartitionAsync,
     flushPendingSaves,
     agentRagK,

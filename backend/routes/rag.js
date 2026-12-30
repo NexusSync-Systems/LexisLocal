@@ -120,10 +120,24 @@ router.get('/status', async (req, res) => {
     try {
         const index = await loadIndex();
         const uniqueFiles = new Set(index.chunks.map(c => c.fileName));
+        const embeddingModel = process.env.EMBEDDING_MODEL || rag.EMBEDDING_MODEL;
+        const embedPrefixes = rag.getEmbedPrefixInfo(embeddingModel);
         res.json({
             chunksCount: index.chunks.length,
             filesCount: uniqueFiles.size,
-            embeddingModel: 'nomic-embed-text'
+            embeddingModel,
+            agentRagK: rag.agentRagK(),
+            config: {
+                chunkMaxChars: rag.CHUNK_MAX,
+                chunkOverlapChars: rag.CHUNK_OVERLAP,
+                kbChunkMaxChars: rag.kbChunkMaxChars(),
+                embedPrefixes: {
+                    enabled: embedPrefixes.enabled,
+                    source: embedPrefixes.source
+                },
+                hybrid: rag.hybridEnabled(),
+                rrf: rag.rrfEnabled()
+            }
         });
     } catch (err) {
         res.status(500).json({ error: `Chyba při čtení stavu RAG: ${err.message}` });
